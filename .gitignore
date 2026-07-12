@@ -1,0 +1,16 @@
+# Local copy of Google Drive outputs — LoRA checkpoints are ~514 MB each,
+# far over GitHub's file limits. Eval JSONs + screenshots are already copied
+# into reports/.
+prepmind/
+
+# Tooling / local settings
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,15 @@
+# PrepMind — GenAI / Agentic-AI knowledge assistant
+# Training runs on Google Colab (GPU). `pip install unsloth` there pulls
+# compatible versions of the whole stack; this file pins the key libraries
+# for local inference / reproducibility.
+
+unsloth
+torch>=2.4.0
+transformers>=4.51.0     # Qwen3 architecture support
+trl>=0.8.6               # SFTTrainer + DPOTrainer
+peft>=0.11.0             # LoRA adapters
+datasets>=2.19.0
+accelerate>=0.30.0
+bitsandbytes>=0.43.0     # 4-bit quantization (QLoRA)
+sentencepiece
+protobuf
