@@ -230,20 +230,27 @@ with a GPU runtime. It loads `stage3_dpo_lora` from your Drive and gives you an
 interactive chat cell plus the top-10 hot-questions showcase. No datasets or
 training needed.
 
-**Model weights:** GitHub can't host the adapters (~514 MB each, over its 100 MB
-file limit). They live on Google Drive after training; to make the demos runnable
-by anyone, upload them once to the Hugging Face Hub
-(`python scripts/upload_adapters_to_hf.py --user <hf-username>`) and set
-`SOURCE = "hub"` in the demo notebooks.
+**Model weights (Hugging Face Hub):** GitHub can't host the adapters (~514 MB
+each, over its 100 MB file limit), so all three stage checkpoints are published
+on the Hub — the demo notebooks load them from there by default (`SOURCE = "hub"`),
+no Google Drive needed:
+
+| Stage | Model |
+|---|---|
+| 1 — Non-instruction CPT | [abhishek15016/prepmind-qwen3-14b-stage1-cpt](https://huggingface.co/abhishek15016/prepmind-qwen3-14b-stage1-cpt) |
+| 2 — Instruction SFT | [abhishek15016/prepmind-qwen3-14b-stage2-sft](https://huggingface.co/abhishek15016/prepmind-qwen3-14b-stage2-sft) |
+| 3 — DPO aligned (final) | [abhishek15016/prepmind-qwen3-14b-stage3-dpo](https://huggingface.co/abhishek15016/prepmind-qwen3-14b-stage3-dpo) |
+
+They were uploaded once with `python scripts/upload_adapters_to_hf.py --user abhishek15016`.
 
 **Inference (local — requires an NVIDIA GPU with ~12 GB+ VRAM):**
 
 ```bash
 pip install -r requirements.txt
 # interactive chat
-python src/inference.py --model /path/to/stage3_dpo_lora
+python src/inference.py --model abhishek15016/prepmind-qwen3-14b-stage3-dpo
 # one-shot question
-python src/inference.py --model /path/to/stage3_dpo_lora --question "What is DPO?"
+python src/inference.py --model abhishek15016/prepmind-qwen3-14b-stage3-dpo --question "What is DPO?"
 ```
 
 ## 12. Final observations
