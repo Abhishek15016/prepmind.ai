@@ -33,6 +33,10 @@ def load_model(model_path: str):
         max_seq_length=MAX_SEQ_LENGTH,
         load_in_4bit=True,
     )
+    # When loading from the HF Hub, the tokenizer resolves from the base model,
+    # which has no chat template — re-attach the ChatML template used in training.
+    from unsloth.chat_templates import get_chat_template
+    tokenizer = get_chat_template(tokenizer, chat_template="chatml")
     FastLanguageModel.for_inference(model)
     return model, tokenizer
 
