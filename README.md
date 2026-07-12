@@ -189,7 +189,8 @@ PrepMind/
 ├── notebooks/
 │   ├── non_instruction_finetuning.ipynb
 │   ├── instruction_finetuning.ipynb
-│   └── dpo_alignment.ipynb
+│   ├── dpo_alignment.ipynb
+│   └── demo_inference.ipynb          # chat with the final model on Colab
 ├── reports/
 │   ├── base_model_evaluation.md
 │   ├── sft_model_comparison.md
@@ -211,7 +212,14 @@ PrepMind/
 2. In each notebook, either clone this repo or upload the `data/` folder.
 3. Run top to bottom: Stage 1 → Stage 2 → Stage 3.
 
-**Inference (final DPO model):**
+**Live demo (easiest — Colab):**
+
+Open [notebooks/demo_inference.ipynb](notebooks/demo_inference.ipynb) on Colab
+with a GPU runtime. It loads `stage3_dpo_lora` from your Drive and gives you an
+interactive chat cell plus the top-10 hot-questions showcase. No datasets or
+training needed.
+
+**Inference (local — requires an NVIDIA GPU with ~12 GB+ VRAM):**
 
 ```bash
 pip install -r requirements.txt
