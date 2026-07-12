@@ -198,6 +198,8 @@ PrepMind/
 │   ├── final_evaluation.md
 │   ├── fine_tuning_explanation.md
 │   └── eval_outputs/                 # raw model outputs (base/sft/dpo + demo)
+├── scripts/
+│   └── upload_adapters_to_hf.py      # one-time upload of adapters to HF Hub
 ├── src/
 │   └── inference.py
 ├── README.md
@@ -227,6 +229,12 @@ Open [notebooks/demo_inference.ipynb](notebooks/demo_inference.ipynb) on Colab
 with a GPU runtime. It loads `stage3_dpo_lora` from your Drive and gives you an
 interactive chat cell plus the top-10 hot-questions showcase. No datasets or
 training needed.
+
+**Model weights:** GitHub can't host the adapters (~514 MB each, over its 100 MB
+file limit). They live on Google Drive after training; to make the demos runnable
+by anyone, upload them once to the Hugging Face Hub
+(`python scripts/upload_adapters_to_hf.py --user <hf-username>`) and set
+`SOURCE = "hub"` in the demo notebooks.
 
 **Inference (local — requires an NVIDIA GPU with ~12 GB+ VRAM):**
 
