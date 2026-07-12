@@ -190,7 +190,8 @@ PrepMind/
 │   ├── non_instruction_finetuning.ipynb
 │   ├── instruction_finetuning.ipynb
 │   ├── dpo_alignment.ipynb
-│   └── demo_inference.ipynb          # chat with the final model on Colab
+│   ├── demo_inference.ipynb          # chat with the final model on Colab
+│   └── gradio_demo.ipynb             # side-by-side 3-stage web UI (public link)
 ├── reports/
 │   ├── base_model_evaluation.md
 │   ├── sft_model_comparison.md
@@ -212,7 +213,15 @@ PrepMind/
 2. In each notebook, either clone this repo or upload the `data/` folder.
 3. Run top to bottom: Stage 1 → Stage 2 → Stage 3.
 
-**Live demo (easiest — Colab):**
+**Live demo — side-by-side web UI (best for presenting):**
+
+Open [notebooks/gradio_demo.ipynb](notebooks/gradio_demo.ipynb) on Colab with a
+GPU runtime. It loads the 4-bit base **once** and hot-swaps all three stage
+adapters, serving a Gradio app (with a public `gradio.live` link) where one
+question is answered by Stage 1 (CPT), Stage 2 (SFT), and Stage 3 (DPO) in
+three parallel chat panels — the whole pipeline story on one screen.
+
+**Simple chat demo (Colab):**
 
 Open [notebooks/demo_inference.ipynb](notebooks/demo_inference.ipynb) on Colab
 with a GPU runtime. It loads `stage3_dpo_lora` from your Drive and gives you an
